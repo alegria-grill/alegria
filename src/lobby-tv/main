@@ -218,29 +218,51 @@ while do_loop
     end
   end
 
+  puts "--- Party time:"
+  case TODAY_NUM
+  when 1, 3, 4, 5, 9, 13, 14, 16, 17, 19, 20, 23, 24, 26, 28
+    puts '--- Doing birthday flyers loop:'
+    bd_flyers.length.times do |_i|
+      puts '-- Showing flyer:'
+      update_bg bd_flyers.next
+      sleep(45)
+    end
+    puts '--- DONE birthday flyer loop.'
+
+    show_time
+    sleep 10
+
+    bd_videos.length.times do |_i|
+      system %(mpv --sub-auto=fuzzy --fullscreen "#{bd_videos.next}")
+    end
+
+    show_time
+    sleep 10
+  end # case
+
+  puts "--- Party time:"
+  case TODAY_NUM
+  when 2, 3, 6, 9, 10, 15, 18, 21, 22, 25, 27, 28, 29, 30
+    puts '--- Doing birthday flyers loop:'
+    bd_flyers.length.times do |_i|
+      puts '-- Showing flyer:'
+      update_bg bd_flyers.next
+      sleep(45)
+    end
+    puts '--- DONE birthday flyer loop.'
+
+    show_time
+    sleep 10
+
+    bd_videos.length.times do |_i|
+      system %(mpv --sub-auto=fuzzy --fullscreen "#{bd_videos.next}")
+    end
+
+    show_time
+    sleep 10
+  end # case
+
   if party_time?
-    puts "--- Party time:"
-    case TODAY_NUM
-    when 2, 3, 6, 9, 10, 15, 18, 21, 22, 25, 27, 28, 29, 30
-      puts '--- Doing birthday flyers loop:'
-      bd_flyers.length.times do |_i|
-        puts '-- Showing flyer:'
-        update_bg bd_flyers.next
-        sleep(45)
-      end
-      puts '--- DONE birthday flyer loop.'
-
-      show_time
-      sleep 10
-
-      bd_videos.length.times do |_i|
-        system %(mpv --sub-auto=fuzzy --fullscreen "#{bd_videos.next}")
-      end
-
-      show_time
-      sleep 10
-    end # case
-
     unless Birthday_Sign.is_bd_party_over?
       last_tuesday.length.times do |_i|
         update_bg last_tuesday.next
@@ -249,7 +271,7 @@ while do_loop
         system %(mpv --sub-auto=fuzzy --fullscreen "#{last_tuesday_videos.next}")
       end
     end
-  end # id party_time?
+  end
 
   # NOTE: Make sure time display is not the last
   # item shown. In case the program crashes.
