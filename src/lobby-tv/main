@@ -221,7 +221,7 @@ while do_loop
   if party_time?
     puts "--- Party time:"
     case TODAY_NUM
-    when 1, 3, 4, 5, 9, 13, 14, 16, 17, 19, 20, 23, 24, 26, 28
+    when 2, 3, 6, 9, 10, 15, 18, 21, 22, 25, 27, 28, 29, 30
       puts '--- Doing birthday flyers loop:'
       bd_flyers.length.times do |_i|
         puts '-- Showing flyer:'
